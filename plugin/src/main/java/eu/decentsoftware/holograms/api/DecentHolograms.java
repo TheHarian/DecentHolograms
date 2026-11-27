@@ -27,8 +27,6 @@ import eu.decentsoftware.holograms.platform.bukkit.player.BukkitPlayerListener;
 import eu.decentsoftware.holograms.platform.bukkit.player.BukkitPlayerService;
 import lombok.Getter;
 import lombok.NonNull;
-import org.bstats.bukkit.Metrics;
-import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -95,7 +93,6 @@ public final class DecentHolograms {
         BukkitPlayerService playerService = (BukkitPlayerService) platformAdapter.getPlayerService();
         pluginManager.registerEvents(new BukkitPlayerListener(playerService), this.plugin);
 
-        setupMetrics();
         checkForUpdates();
     }
 
@@ -134,14 +131,6 @@ public final class DecentHolograms {
         }
 
         EventFactory.fireReloadEvent();
-    }
-
-    private void setupMetrics() {
-        Metrics metrics = new Metrics(this.plugin, 12797);
-        metrics.addCustomChart(new SingleLineChart("holograms", () -> Hologram.getCachedHolograms().size()));
-        if (displayModule != null) {
-            metrics.addCustomChart(new SingleLineChart("total_displays", this::getTotalDisplays));
-        }
     }
 
     private int getTotalDisplays() {

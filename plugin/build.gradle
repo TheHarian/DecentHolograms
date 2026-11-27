@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.shadow)
 }
 
-version = "2.10.3-SNAPSHOT"
+version = "2.10.2"
 description = "A lightweight yet very powerful hologram plugin with many features and configuration options."
 
 java {
@@ -54,7 +54,6 @@ dependencies {
     compileOnly(libs.placeholderapi)
     compileOnly(libs.headdatabase.api)
 
-    implementation(libs.bstats.bukkit)
     implementation(libs.item.nbt.api)
     implementation(libs.xseries)
     implementation(libs.configurate.yaml)
@@ -99,7 +98,6 @@ shadowJar {
 
     exclude "META-INF/maven/**"
 
-    relocate "org.bstats", "eu.decentsoftware.holograms.metrics"
     relocate "de.tr7zw.changeme.nbtapi", "eu.decentsoftware.holograms.libs.nbtapi"
     relocate "com.cryptomorin.xseries", "eu.decentsoftware.holograms.libs.xseries"
     relocate "org.spongepowered.configurate", "eu.decentsoftware.holograms.libs.configurate"
